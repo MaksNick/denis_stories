@@ -8,7 +8,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-18",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r2",
@@ -19,7 +21,9 @@ window.VEDOMOST_DATA = [
   "max": 20,
   "date": "2026-12-11",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r3",
@@ -30,7 +34,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-09",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r4",
@@ -41,7 +47,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-08",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r5",
@@ -52,7 +60,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-01",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r6",
@@ -63,7 +73,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-27",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r7",
@@ -74,7 +86,9 @@ window.VEDOMOST_DATA = [
   "max": 20,
   "date": "2026-11-27",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r8",
@@ -85,7 +99,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-25",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r9",
@@ -96,7 +112,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-24",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r10",
@@ -107,7 +125,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-20",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r11",
@@ -118,7 +138,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-18",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r12",
@@ -129,7 +151,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-17",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r13",
@@ -140,7 +164,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-13",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r14",
@@ -151,7 +177,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r15",
@@ -162,7 +190,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-10",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r16",
@@ -173,7 +203,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-06",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r17",
@@ -184,7 +216,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-04",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r18",
@@ -195,7 +229,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-03",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r19",
@@ -206,7 +242,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-17",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r20",
@@ -217,7 +255,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-12",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r21",
@@ -228,7 +268,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-10-22",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r22",
@@ -239,7 +281,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-10-15",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r23",
@@ -250,7 +294,9 @@ window.VEDOMOST_DATA = [
   "max": 14,
   "date": "2026-09-17",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r24",
@@ -261,7 +307,9 @@ window.VEDOMOST_DATA = [
   "max": 20,
   "date": "2026-12-17",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r25",
@@ -272,7 +320,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-03",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r26",
@@ -283,7 +333,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-26",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r27",
@@ -294,7 +346,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-19",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r28",
@@ -305,7 +359,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-12",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r29",
@@ -316,7 +372,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-05",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r30",
@@ -327,7 +385,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-10-22",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r31",
@@ -338,7 +398,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-10-15",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r32",
@@ -349,7 +411,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-10-15",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r33",
@@ -360,7 +424,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-10-01",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r34",
@@ -371,7 +437,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-09-17",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r35",
@@ -382,7 +450,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-12-15",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r36",
@@ -393,7 +463,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-10",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r37",
@@ -404,7 +476,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-08",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r38",
@@ -415,7 +489,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-03",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r39",
@@ -426,7 +502,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-01",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r40",
@@ -437,7 +515,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-26",
   "ai": true,
-  "comment": "использование ии для проверки"
+  "models": [],
+  "comment": "использование ии для проверки",
+  "photos": []
  },
  {
   "id": "r41",
@@ -448,7 +528,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-24",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r42",
@@ -459,7 +541,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-19",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r43",
@@ -470,7 +554,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-11",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r44",
@@ -481,7 +567,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-09",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r45",
@@ -492,7 +580,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-12-09",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r46",
@@ -503,7 +593,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-02",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r47",
@@ -514,7 +606,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-30",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r48",
@@ -525,7 +619,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-27",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r49",
@@ -536,7 +632,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-25",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r50",
@@ -547,7 +645,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-23",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r51",
@@ -558,7 +658,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-20",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r52",
@@ -569,7 +671,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-11-20",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r53",
@@ -580,7 +684,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-18",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r54",
@@ -591,7 +697,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-16",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r55",
@@ -602,7 +710,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-13",
   "ai": true,
-  "comment": "использование ии для понимания"
+  "models": [],
+  "comment": "использование ии для понимания",
+  "photos": []
  },
  {
   "id": "r56",
@@ -613,7 +723,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": true,
-  "comment": "использование ии для понимания"
+  "models": [],
+  "comment": "использование ии для понимания",
+  "photos": []
  },
  {
   "id": "r57",
@@ -624,7 +736,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-09",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r58",
@@ -635,7 +749,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-11",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r59",
@@ -646,7 +762,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-10",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r60",
@@ -657,7 +775,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-03",
   "ai": true,
-  "comment": "использование для понимания темы"
+  "models": [],
+  "comment": "использование для понимания темы",
+  "photos": []
  },
  {
   "id": "r61",
@@ -668,7 +788,9 @@ window.VEDOMOST_DATA = [
   "max": 20,
   "date": "2026-12-03",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r62",
@@ -679,7 +801,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-26",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r63",
@@ -690,7 +814,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-19",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r64",
@@ -701,7 +827,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-13",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r65",
@@ -712,7 +840,9 @@ window.VEDOMOST_DATA = [
   "max": 20,
   "date": "2026-11-13",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r66",
@@ -723,7 +853,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-11",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r67",
@@ -734,7 +866,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-09",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r68",
@@ -745,7 +879,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-04",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r69",
@@ -756,7 +892,13 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-11-27",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "полное использование ии",
+  "photos": [
+   "photos/r69-s47o84.jpg"
+  ]
  },
  {
   "id": "r70",
@@ -767,7 +909,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-25",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r71",
@@ -778,7 +922,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-17",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r72",
@@ -789,7 +935,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r73",
@@ -800,7 +948,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-10",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r74",
@@ -811,7 +961,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-04",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r75",
@@ -822,7 +974,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-08",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r76",
@@ -833,7 +987,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-01",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r77",
@@ -844,7 +1000,9 @@ window.VEDOMOST_DATA = [
   "max": 18,
   "date": "2026-11-24",
   "ai": true,
-  "comment": "использование ии для проверки"
+  "models": [],
+  "comment": "использование ии для проверки",
+  "photos": []
  },
  {
   "id": "r78",
@@ -855,7 +1013,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-17",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r79",
@@ -866,7 +1026,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-10",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r80",
@@ -877,7 +1039,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-10",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r81",
@@ -888,7 +1052,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-03",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r82",
@@ -899,7 +1065,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-04",
   "ai": true,
-  "comment": "помог разобрать тему"
+  "models": [],
+  "comment": "помог разобрать тему",
+  "photos": []
  },
  {
   "id": "r83",
@@ -910,7 +1078,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-02",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r84",
@@ -921,7 +1091,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-30",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r85",
@@ -932,7 +1104,9 @@ window.VEDOMOST_DATA = [
   "max": 18,
   "date": "2026-11-25",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r86",
@@ -943,7 +1117,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-18",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r87",
@@ -954,7 +1130,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-16",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r88",
@@ -965,7 +1143,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r89",
@@ -976,7 +1156,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-04",
   "ai": true,
-  "comment": "помог разобрать тему"
+  "models": [],
+  "comment": "помог разобрать тему",
+  "photos": []
  },
  {
   "id": "r90",
@@ -987,7 +1169,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-12-03",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r91",
@@ -998,7 +1182,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-19",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r92",
@@ -1009,7 +1195,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-12",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r93",
@@ -1020,7 +1208,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-10-15",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r94",
@@ -1031,7 +1221,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-10-01",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r95",
@@ -1042,7 +1234,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-09-24",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r96",
@@ -1053,7 +1247,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-02",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r97",
@@ -1064,7 +1260,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-11-25",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r98",
@@ -1075,7 +1273,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-18",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r99",
@@ -1086,7 +1286,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-16",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r100",
@@ -1097,7 +1299,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r101",
@@ -1108,7 +1312,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-09",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r102",
@@ -1119,7 +1325,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-04",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r103",
@@ -1130,7 +1338,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-02",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r104",
@@ -1141,7 +1351,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-02",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r105",
@@ -1152,7 +1364,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-12-02",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r106",
@@ -1163,7 +1377,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-25",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r107",
@@ -1174,7 +1390,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-18",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r108",
@@ -1185,7 +1403,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-10-14",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r109",
@@ -1196,7 +1416,9 @@ window.VEDOMOST_DATA = [
   "max": 15,
   "date": "2026-10-14",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r110",
@@ -1207,7 +1429,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-10-07",
   "ai": true,
-  "comment": "полное использование ии"
+  "models": [],
+  "comment": "полное использование ии",
+  "photos": []
  },
  {
   "id": "r111",
@@ -1218,7 +1442,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-23",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r112",
@@ -1229,7 +1455,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-16",
   "ai": true,
-  "comment": "использование для проверки"
+  "models": [],
+  "comment": "использование для проверки",
+  "photos": []
  },
  {
   "id": "r113",
@@ -1240,7 +1468,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-09",
   "ai": true,
-  "comment": "частичное использование ии"
+  "models": [],
+  "comment": "частичное использование ии",
+  "photos": []
  },
  {
   "id": "r114",
@@ -1251,7 +1481,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-02",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r115",
@@ -1262,7 +1494,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-19",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r116",
@@ -1273,7 +1507,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-17",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r117",
@@ -1284,7 +1520,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-12",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r118",
@@ -1295,7 +1533,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-10",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r119",
@@ -1306,7 +1546,9 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-05",
   "ai": false,
-  "comment": ""
+  "models": [],
+  "comment": "",
+  "photos": []
  },
  {
   "id": "r120",
@@ -1317,6 +1559,8 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-03",
   "ai": true,
-  "comment": "не было времени"
+  "models": [],
+  "comment": "не было времени",
+  "photos": []
  }
 ];
