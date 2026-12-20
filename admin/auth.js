@@ -1,0 +1,7 @@
+window.VEDOMOST_AUTH = {
+ "v": 1,
+ "iter": 310000,
+ "salt": "a/RJb/0eNvUHIrnwz1ntYg==",
+ "iv": "HqWFMa2EOAviSr0A",
+ "data": "2bIn6sQA0DJbYORQq9i82Fi4Li2A7K/OD44wTBVKRQw9A6Hqxt8vJzI2WrN7K8h1XtntpK1QTrNZ1hR31/o5UsHn4ZUKespkY/hi3M+WPT11aMPYdlrNs3g62VHi4oidHHX4ujGQCUZ3JDMUIKZF7+aF531/sRGI+GBwrHkJy/M3bsqgMdpGrLbzXQ6Iy1wXpinhTNl3TSCeclHy7WVKaxCxKtTJWRKbFg=="
+};
