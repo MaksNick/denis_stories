@@ -9,6 +9,7 @@
   --g2:linear-gradient(180deg,#d07770,#bf6159);
   --ai:#7a62c2; --ai-soft:#e6e1f4;
   --ui:"Onest",system-ui,sans-serif;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E");
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .0225 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --disp:"Unbounded","Onest",sans-serif;
 }
 *{box-sizing:border-box}
@@ -16,7 +17,10 @@ html,body{margin:0}
 body{font-family:var(--ui);background:var(--paper);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
 /* матовое зерно */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:var(--grain)}
-.page{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 28px 48px}
+.page{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 28px 18px}
+/* вся страница — ровно в высоту окна: прокручивается только лист, шапка таблицы всегда на виду */
+.page:not([hidden]){display:flex;flex-direction:column;height:100vh;height:100dvh}
+.page>*{flex:none}
 
 /* шапка */
 .appbar{position:relative;z-index:30;display:flex;align-items:center;gap:16px;padding:22px 0 18px;background:var(--grain) fixed,var(--paper)}
@@ -43,7 +47,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .btn:disabled{opacity:.4;cursor:default}
 
 /* лист */
-.sheet{background:var(--sheet);border-radius:18px;border:1px solid var(--line);overflow:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overscroll-behavior:contain}
+.sheet{background:var(--sheet);border-radius:18px;border:1px solid var(--line);overflow:auto;overscroll-behavior:contain}
+.page>.sheet{flex:0 1 auto;min-height:0}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:940px}
 thead th{position:sticky;top:0;z-index:2;background:var(--sheet);text-align:left;vertical-align:bottom;padding:16px 14px 12px;font:600 11px/1.2 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);border-bottom:1.5px solid var(--ink);white-space:nowrap}
 thead th.c{text-align:center}
@@ -76,7 +81,8 @@ tbody tr:hover td{background:#f3f2ef}
 .m:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .qm{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;color:#fff;font:600 17px/1 var(--disp);padding-top:1px}
 .proj{opacity:.42;filter:saturate(.5)}
-td.fin.proj{opacity:.55;filter:none}
+td.fin.proj{opacity:1;filter:none;color:var(--ink3)}
+td.fin.proj small{color:#c4c5c8}
 .dash{color:#c9c8c3}
 
 /* режим «только ИИ» */
@@ -85,7 +91,7 @@ body.aionly .m.ai{box-shadow:0 0 0 2px var(--sheet),0 0 0 3.5px var(--ai)}
 body.aionly tr.noai td.subj{color:var(--ink3)}
 
 /* легенда */
-.status{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:16px 4px 0;font-size:12.5px;color:var(--ink2)}
+.status{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:14px 4px 16px;font-size:12.5px;color:var(--ink2)}
 .status span{display:inline-flex;align-items:center}
 .status i{display:inline-block;flex:none;width:12px;height:12px;border-radius:4px;margin-right:7px}
 .status .aimark{position:relative;background:#d6d4ce;overflow:hidden}
@@ -180,30 +186,38 @@ dialog::backdrop{background:rgba(36,38,43,.4)}
 [hidden]{display:none!important}
 
 /* подвал */
-.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 28px}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px}
-.foot-links a{font:500 13px var(--ui);color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
-.foot-links a::after{content:"↗";margin-left:4px;font-size:11px;color:var(--ink3);transition:color .15s}
-.foot-links a:hover{color:var(--ink);border-bottom-color:currentColor}
-.foot-links a:hover::after{color:var(--ink)}
-.foot-links a:focus-visible{outline:2px solid var(--ink2);outline-offset:3px;border-radius:2px}
-.foot-copy{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink3);opacity:.8}
+.foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;gap:5px;padding:4px 0;font:500 13px/1.3 var(--ui);color:var(--ink2);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+.foot-links a::after{content:"";flex:none;width:11px;height:11px;background:currentColor;opacity:.55;transition:opacity .15s;
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.foot-links a:hover{color:var(--ink);text-decoration-color:currentColor}
+.foot-links a:hover::after{opacity:1}
+.foot-links a:focus-visible{outline:2px solid var(--ink2);outline-offset:2px;border-radius:4px}
+.foot-copy{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink3)}
 
 @media (max-width:720px){
   .lb-stage{padding:0}
   .lb-nav{background:rgba(44,47,53,.8)}
-  .page{padding:0 10px 30px}
-  .appbar{position:static;flex-wrap:wrap;padding:16px 2px 12px;gap:12px}
+  .page{padding:0 10px 10px}
+  .appbar{flex-wrap:wrap;padding:14px 2px 12px;gap:10px 12px}
   .appbar .title{flex:1 1 calc(100% - 60px)}
   .appbar .grow{display:none}
   .title h1{font-size:17px;white-space:normal}
   .title span{font-size:12px}
-  .sheet{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
   td.subj{width:170px;font-size:13.5px}
   td.num{padding-left:12px;width:36px;min-width:36px}
   thead th:nth-child(1){width:36px;min-width:36px}
   thead th:nth-child(2),td.subj{left:36px}
-  .foot{flex-direction:column;gap:12px;margin-top:28px}
-  .foot-links{flex-direction:column;gap:10px}
+  .status{gap:6px 16px;margin:10px 2px 10px;font-size:12px}
+  .foot{flex-direction:column;align-items:flex-start;gap:2px;padding-top:6px}
+  .foot-links{gap:0 18px}
+  .foot-copy{font-size:11px}
   .status .hint{margin-left:0}
+}
+
+/* очень низкое окно (телефон боком): страница прокручивается целиком, лист — не выше окна */
+@media (max-height:520px){
+  .page:not([hidden]){height:auto}
+  .page>.sheet{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
 }
