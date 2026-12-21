@@ -125,7 +125,13 @@ $("#pubBtn").onclick=async()=>{
   btn.textContent="Опубликовать";
 };
 const dataText=()=>"window.VEDOMOST_DATA = "+JSON.stringify(rows,null,1)+";\n";
-$("#dlBtn").onclick=()=>{ const a=el("a",{href:URL.createObjectURL(new Blob([dataText()],{type:"text/javascript"})),download:"data.js"}); document.body.append(a); a.click(); a.remove(); };
+$("#dlBtn").onclick=()=>saveBlob(new Blob([dataText()],{type:"text/javascript"}),"data.js");
+$("#xlsxBtn").onclick=exportXLSX;
+$("#csvBtn").onclick=exportCSV;
+/* меню «Скачать»: закрывается после выбора, по клику мимо и по Esc */
+$("#dlMenu").addEventListener("click",e=>{ if(e.target.closest(".menu-list button")) $("#dlMenu").open=false; });
+document.addEventListener("click",e=>{ if(!e.target.closest("#dlMenu")) $("#dlMenu").open=false; });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("#dlMenu").open){ $("#dlMenu").open=false; $("#dlMenu summary").focus(); } });
 
 /* ===== Сжатие фото в браузере ===== */
 async function compressPhoto(file){

@@ -128,7 +128,7 @@ function showPhoto(){
   $("#lbImg").src=photoSrc(r.photos[i]);
   $("#lbImg").alt=`Фото ${i+1} из ${n}`;
   $("#lbCount").textContent= n>1 ? `${i+1} / ${n}` : "";
-  $("#lbTitle").textContent=`${r.subject} · ${r.form||typeName[r.type]} · ${scoreText(r)} · ${fmtDate(r.date)}`;
+  $("#lbTitle").textContent=`${r.subject} · ${r.form||typeName[r.type]}`;
   $("#lbCap").textContent=r.comment;
   $("#lbCap").hidden=!r.comment;
   $("#lbTags").replaceChildren(...(r.ai?[el("span",{class:"a",text:"Выполнено с ИИ"}),...r.models.map(m=>el("span",{class:"mdl",text:m}))]:[]));
