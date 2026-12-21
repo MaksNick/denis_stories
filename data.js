@@ -897,7 +897,8 @@ window.VEDOMOST_DATA = [
   ],
   "comment": "полное использование ии",
   "photos": [
-   "photos/r69-s47o84.jpg"
+   "photos/r69-s47o84.jpg",
+   "photos/r69-45e0627f.jpg"
   ]
  },
  {
