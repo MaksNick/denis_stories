@@ -103,9 +103,9 @@ let tipFor=null, tipAt=0;
 function showTip(node,r){
   if(tipFor===node && $("#tip").classList.contains("show")) return;
   tipFor=node; tipAt=Date.now();
-  const tip=$("#tip"), p=pct(r);
+  const tip=$("#tip");
   const parts=[
-    el("div",{class:"t",text:`${r.form||typeName[r.type]} · ${scoreText(r)}${r.type!=="ФО"||r.max!==10?` (${num(p)}%)`:""}`}),
+    el("div",{class:"t",text:r.form||typeName[r.type]}),
     el("div",{class:"d",text:`Получена ${fmtDate(r.date)}`})];
   if(r.ai) parts.push(el("div",{class:"tags"}, el("span",{class:"a",text:"Выполнено с ИИ"}), r.models.map(m=>el("span",{class:"mdl",text:m}))));
   if(r.comment) parts.push(el("div",{class:"c",text:r.comment}));
