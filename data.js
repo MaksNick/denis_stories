@@ -68,14 +68,18 @@ window.VEDOMOST_DATA = [
   "id": "r6",
   "subject": "Иностранный язык (английский язык)",
   "type": "ФО",
-  "form": "",
+  "form": "Домашняя работа",
   "score": 10,
   "max": 10,
   "date": "2026-11-27",
-  "ai": false,
-  "models": [],
-  "comment": "",
-  "photos": []
+  "ai": true,
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Забыл про домашнее задание, пришлось быстро делать на перемене.",
+  "photos": [
+   "photos/r6-0d20dfcb.jpg"
+  ]
  },
  {
   "id": "r7",
@@ -255,9 +259,13 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-12",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Все задания в работе были выполнены при помощи нейросетей.",
+  "photos": [
+   "photos/r20-99e60717.jpg"
+  ]
  },
  {
   "id": "r21",
@@ -328,26 +336,30 @@ window.VEDOMOST_DATA = [
   "id": "r26",
   "subject": "Информатика и искусственный интеллект",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 10,
   "max": 10,
   "date": "2026-11-26",
   "ai": true,
-  "models": [],
-  "comment": "частичное использование ии",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Часть задания была сделана самостоятельно с проверкой ответов нейросетями, остальная часть задания — полностью при помощи ИИ.",
+  "photos": [
+   "photos/r26-31eda34c.jpg"
+  ]
  },
  {
   "id": "r27",
   "subject": "Информатика и искусственный интеллект",
   "type": "ФО",
-  "form": "Домашняя работа",
+  "form": "",
   "score": 10,
   "max": 10,
   "date": "2026-11-19",
-  "ai": true,
+  "ai": false,
   "models": [],
-  "comment": "частичное использование ии",
+  "comment": "",
   "photos": []
  },
  {
@@ -489,8 +501,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-03",
   "ai": true,
-  "models": [],
-  "comment": "частичное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Было мало времени.",
   "photos": []
  },
  {
@@ -515,9 +529,13 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-26",
   "ai": true,
-  "models": [],
-  "comment": "использование ии для проверки",
-  "photos": []
+  "models": [
+   "Gemini"
+  ],
+  "comment": "Подготовка к тестированию МОДО.",
+  "photos": [
+   "photos/r40-a1872213.jpg"
+  ]
  },
  {
   "id": "r41",
@@ -541,8 +559,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-19",
   "ai": true,
-  "models": [],
-  "comment": "частичное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Ипользовал ИИ для объяснения и частичного выполнения.",
   "photos": []
  },
  {
@@ -710,8 +730,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-13",
   "ai": true,
-  "models": [],
-  "comment": "использование ии для понимания",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Ипользовал ИИ для объяснения материала.",
   "photos": []
  },
  {
@@ -723,8 +745,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": true,
-  "models": [],
-  "comment": "использование ии для понимания",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Ипользовал ИИ для объяснения материала.",
   "photos": []
  },
  {
@@ -736,8 +760,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-09",
   "ai": true,
-  "models": [],
-  "comment": "частичное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Ипользовал ИИ для частичного выполнения.",
   "photos": []
  },
  {
@@ -775,9 +801,13 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-03",
   "ai": true,
-  "models": [],
-  "comment": "использование для понимания темы",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Хотел разобраться в теме.",
+  "photos": [
+   "photos/r60-694a2239.jpg"
+  ]
  },
  {
   "id": "r61",
@@ -848,7 +878,7 @@ window.VEDOMOST_DATA = [
   "id": "r66",
   "subject": "Казахский язык и литература",
   "type": "ФО",
-  "form": "",
+  "form": "Устный ответ",
   "score": 9,
   "max": 10,
   "date": "2026-12-11",
@@ -866,8 +896,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-09",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полностью сделал через ИИ.",
   "photos": []
  },
  {
@@ -879,9 +911,13 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-04",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Не хотел вникать в задание.",
+  "photos": [
+   "photos/r68-91c0cec0.jpg"
+  ]
  },
  {
   "id": "r69",
@@ -895,9 +931,9 @@ window.VEDOMOST_DATA = [
   "models": [
    "ChatGPT"
   ],
-  "comment": "полное использование ии",
+  "comment": "Было мало времени, учитель не заметил.",
   "photos": [
-   "photos/r69-s47o84.jpg"
+   "photos/r69-11cd36e4.jpg"
   ]
  },
  {
@@ -909,8 +945,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-25",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полностью сделал через ИИ.",
   "photos": []
  },
  {
@@ -922,8 +960,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-17",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полностью сделал через ИИ.",
   "photos": []
  },
  {
@@ -935,8 +975,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полностью сделал через ИИ.",
   "photos": []
  },
  {
@@ -948,47 +990,59 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-10",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Не хотел вникать в задание.",
+  "photos": [
+   "photos/r73-e099e307.jpg"
+  ]
  },
  {
   "id": "r74",
   "subject": "Казахский язык и литература",
   "type": "ФО",
-  "form": "Проверочная",
+  "form": "Тестирование",
   "score": 8,
   "max": 10,
   "date": "2026-11-04",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Кинул нейросети, переписывал ответы не вдумываясь.",
+  "photos": [
+   "photos/r74-33aaff27.jpg"
+  ]
  },
  {
   "id": "r75",
   "subject": "Русская литература",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 8,
   "max": 10,
   "date": "2026-12-08",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
   "id": "r76",
   "subject": "Русская литература",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 8,
   "max": 10,
   "date": "2026-12-01",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
@@ -1000,9 +1054,13 @@ window.VEDOMOST_DATA = [
   "max": 18,
   "date": "2026-11-24",
   "ai": true,
-  "models": [],
-  "comment": "использование ии для проверки",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Сделал весь СОР полностью через нейросети, учительница не заметила.",
+  "photos": [
+   "photos/r77-e16b0da2.jpg"
+  ]
  },
  {
   "id": "r78",
@@ -1021,13 +1079,15 @@ window.VEDOMOST_DATA = [
   "id": "r79",
   "subject": "Русская литература",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 9,
   "max": 10,
   "date": "2026-11-10",
   "ai": true,
-  "models": [],
-  "comment": "частичное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
@@ -1047,13 +1107,15 @@ window.VEDOMOST_DATA = [
   "id": "r81",
   "subject": "Русская литература",
   "type": "ФО",
-  "form": "",
+  "form": "Домашняя работа",
   "score": 10,
   "max": 10,
   "date": "2026-11-03",
   "ai": true,
-  "models": [],
-  "comment": "частичное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
@@ -1065,9 +1127,14 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-04",
   "ai": true,
-  "models": [],
-  "comment": "помог разобрать тему",
-  "photos": []
+  "models": [
+   "Gemini"
+  ],
+  "comment": "Попросил разобрать, как делать домашнее задание, на уроке объяснил задачку у доски перед всем классом.",
+  "photos": [
+   "photos/r82-96a5638c.jpg",
+   "photos/r82-d28877c7.jpg"
+  ]
  },
  {
   "id": "r83",
@@ -1156,9 +1223,13 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-04",
   "ai": true,
-  "models": [],
-  "comment": "помог разобрать тему",
-  "photos": []
+  "models": [
+   "Gemini"
+  ],
+  "comment": "Попросил разобрать, как делать домашнее задание, на уроке объяснил задачку у доски перед всем классом.",
+  "photos": [
+   "photos/r89-60b1b493.jpg"
+  ]
  },
  {
   "id": "r90",
@@ -1168,7 +1239,7 @@ window.VEDOMOST_DATA = [
   "score": 14,
   "max": 15,
   "date": "2026-12-03",
-  "ai": true,
+  "ai": false,
   "models": [],
   "comment": "полное использование ии",
   "photos": []
@@ -1181,23 +1252,29 @@ window.VEDOMOST_DATA = [
   "score": 10,
   "max": 10,
   "date": "2026-11-19",
-  "ai": false,
-  "models": [],
-  "comment": "",
+  "ai": true,
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
   "id": "r92",
   "subject": "Всемирная история",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 10,
   "max": 10,
   "date": "2026-11-12",
-  "ai": false,
-  "models": [],
-  "comment": "",
-  "photos": []
+  "ai": true,
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "В учебниках много воды, было лень искать информацию там.",
+  "photos": [
+   "photos/r92-7ad0dd31.jpg"
+  ]
  },
  {
   "id": "r93",
@@ -1247,8 +1324,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-02",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
@@ -1259,7 +1338,7 @@ window.VEDOMOST_DATA = [
   "score": 14,
   "max": 15,
   "date": "2026-11-25",
-  "ai": true,
+  "ai": false,
   "models": [],
   "comment": "полное использование ии",
   "photos": []
@@ -1273,22 +1352,30 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-18",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Мало времени на задание.",
+  "photos": [
+   "photos/r98-3f4051a7.jpg"
+  ]
  },
  {
   "id": "r99",
   "subject": "История Казахстана",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 8,
   "max": 10,
   "date": "2026-11-16",
-  "ai": false,
-  "models": [],
-  "comment": "",
-  "photos": []
+  "ai": true,
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Удивлен, что нейросеть поняла его запрос в первую очередь.",
+  "photos": [
+   "photos/r99-79e5bdb4.jpg"
+  ]
  },
  {
   "id": "r100",
@@ -1299,8 +1386,10 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-11",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
@@ -1311,36 +1400,45 @@ window.VEDOMOST_DATA = [
   "score": 9,
   "max": 10,
   "date": "2026-11-09",
-  "ai": true,
+  "ai": false,
   "models": [],
-  "comment": "полное использование ии",
+  "comment": "",
   "photos": []
  },
  {
   "id": "r102",
   "subject": "История Казахстана",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 10,
   "max": 10,
   "date": "2026-11-04",
-  "ai": false,
-  "models": [],
-  "comment": "",
-  "photos": []
+  "ai": true,
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Было лень вычленять информацию из учебника.",
+  "photos": [
+   "photos/r102-d49b84ff.jpg"
+  ]
  },
  {
   "id": "r103",
   "subject": "История Казахстана",
   "type": "ФО",
-  "form": "",
+  "form": "Проверочная",
   "score": 10,
   "max": 10,
   "date": "2026-11-02",
-  "ai": false,
-  "models": [],
-  "comment": "",
-  "photos": []
+  "ai": true,
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Было лень искать информацию в учебнике.",
+  "photos": [
+   "photos/r103-b4b1ca61.jpg",
+   "photos/r103-057cbe2e.jpg"
+  ]
  },
  {
   "id": "r104",
@@ -1351,21 +1449,25 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-12-02",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Полносью делал задание через ИИ.",
   "photos": []
  },
  {
   "id": "r105",
   "subject": "Основы права",
-  "type": "ФО",
-  "form": "Проверочная",
+  "type": "СОР",
+  "form": "",
   "score": 14,
   "max": 15,
   "date": "2026-12-02",
   "ai": true,
-  "models": [],
-  "comment": "полное использование ии",
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Частично делал задания с помощью обзора от гугла, учитель не заметил",
   "photos": []
  },
  {
@@ -1450,14 +1552,18 @@ window.VEDOMOST_DATA = [
   "id": "r112",
   "subject": "Русский язык",
   "type": "ФО",
-  "form": "Проверочная",
+  "form": "Домашняя работа",
   "score": 9,
   "max": 10,
-  "date": "2026-11-16",
+  "date": "2026-12-16",
   "ai": true,
-  "models": [],
-  "comment": "использование для проверки",
-  "photos": []
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Было лень делать домашнее задание, отдал домашку для выполнения нейросетям",
+  "photos": [
+   "photos/r112-cc702f2f.jpg"
+  ]
  },
  {
   "id": "r113",
@@ -1468,9 +1574,13 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-09",
   "ai": true,
-  "models": [],
-  "comment": "частичное использование ии",
-  "photos": []
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Не хотел тратить ресуры на домашнее задание",
+  "photos": [
+   "photos/r113-308e22ce.jpg"
+  ]
  },
  {
   "id": "r114",
@@ -1528,14 +1638,18 @@ window.VEDOMOST_DATA = [
   "id": "r118",
   "subject": "География",
   "type": "ФО",
-  "form": "",
+  "form": "Домашняя работа",
   "score": 10,
   "max": 10,
   "date": "2026-11-10",
-  "ai": false,
-  "models": [],
-  "comment": "",
-  "photos": []
+  "ai": true,
+  "models": [
+   "ChatGPT"
+  ],
+  "comment": "Хотел успеть сделать домашнее задание за перемену",
+  "photos": [
+   "photos/r118-0f81bdf9.jpg"
+  ]
  },
  {
   "id": "r119",
@@ -1559,8 +1673,75 @@ window.VEDOMOST_DATA = [
   "max": 10,
   "date": "2026-11-03",
   "ai": true,
+  "models": [
+   "AI Overview"
+  ],
+  "comment": "Не было времени на задание.",
+  "photos": []
+ },
+ {
+  "id": "rmxxii12l14be",
+  "subject": "Физика",
+  "type": "ФО",
+  "form": "Работа у доски",
+  "score": 10,
+  "max": 10,
+  "date": "2026-12-21",
+  "ai": false,
   "models": [],
-  "comment": "не было времени",
+  "comment": "",
+  "photos": []
+ },
+ {
+  "id": "rmxxiik6j9v1w",
+  "subject": "Физика",
+  "type": "СОР",
+  "form": "",
+  "score": 16,
+  "max": 18,
+  "date": "2026-12-11",
+  "ai": false,
+  "models": [],
+  "comment": "",
+  "photos": []
+ },
+ {
+  "id": "rmxxin8bgtb5z",
+  "subject": "Биология",
+  "type": "СОР",
+  "form": "",
+  "score": 14,
+  "max": 15,
+  "date": "2026-10-15",
+  "ai": true,
+  "models": [],
+  "comment": "",
+  "photos": []
+ },
+ {
+  "id": "rmxxki399gvhn",
+  "subject": "Русский язык",
+  "type": "СОР",
+  "form": "",
+  "score": 17,
+  "max": 17,
+  "date": "2026-11-13",
+  "ai": false,
+  "models": [],
+  "comment": "",
+  "photos": []
+ },
+ {
+  "id": "rmxxkichpatx4",
+  "subject": "Русский язык",
+  "type": "СОР",
+  "form": "",
+  "score": 17,
+  "max": 18,
+  "date": "2026-12-14",
+  "ai": false,
+  "models": [],
+  "comment": "",
   "photos": []
  }
 ];
