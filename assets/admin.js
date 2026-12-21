@@ -4,7 +4,8 @@
    Сбросить пароль: удалить admin/auth.js в репозитории и пройти настройку заново. */
 const AUTH_PATH = "admin/auth.js";
 const ITER = 310000;
-let session = null, dirty = false, editing = null;
+let session = null, dirty = false, editing = null, busy = false;
+let base = {head:null, rows:[]};       // последняя версия из репозитория, от которой считаются правки
 
 const enc = new TextEncoder(), dec = new TextDecoder();
 const toB64 = buf => { const b=new Uint8Array(buf); let s=""; for(let i=0;i<b.length;i+=8192) s+=String.fromCharCode(...b.subarray(i,i+8192)); return btoa(s); };
@@ -27,7 +28,7 @@ async function decryptCfg(user, pass, a){
 
 /* ===== GitHub ===== */
 async function gh(path, opts={}, cfg=session){
-  const r=await fetch("https://api.github.com"+path,{...opts,headers:{Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"Bearer "+cfg.token,...(opts.headers||{})}});
+  const r=await fetch("https://api.github.com"+path,{cache:"no-store",...opts,headers:{Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"Bearer "+cfg.token,...(opts.headers||{})}});
   const j=await r.json().catch(()=>({}));
   if(!r.ok) throw Object.assign(new Error(j.message||String(r.status)),{status:r.status});
   return j;
@@ -46,9 +47,26 @@ function guessRepo(){
 /* ===== Экраны ===== */
 function show(id){ ["gateLogin","gateSetup","app"].forEach(x=>$("#"+x).hidden = x!==id); }
 async function enterApp(){
-  show("app");
-  try{ await loadData(); }catch(e){ rows=[]; toast("Не удалось загрузить data.js"); }
-  render();
+  show("app"); setSync("Загружаю…");
+  pendingDel.clear();
+  const draft=await draftLoad();
+  let remote=null;
+  try{ remote=await fetchRemote(); }catch(e){ if(e.status===401) toast("Токен больше не действует — пройдите настройку заново"); }
+  if(remote){
+    if(draft && draftHasChanges(draft)){
+      rows=rebase(draft.base.rows, draft.rows, remote.rows);
+      (draft.pendingDel||[]).forEach(p=>pendingDel.add(p));
+      toast(draft.base.head===remote.head ? "Восстановлены неопубликованные изменения" : "Восстановлены неопубликованные изменения и подтянута свежая версия с GitHub");
+    } else rows=clone(remote.rows);
+    base=remote;
+  } else if(draft){
+    base=draft.base; rows=draft.rows; (draft.pendingDel||[]).forEach(p=>pendingDel.add(p));
+    toast("Нет связи с GitHub — открыт черновик с этого устройства");
+  } else {
+    try{ await loadData(); }catch(e){ rows=[]; toast("Не удалось загрузить данные"); }
+    base={head:null, rows:clone(rows)};
+  }
+  render(); draftSave();
 }
 
 $("#loginForm").addEventListener("submit",async e=>{
@@ -86,43 +104,148 @@ $("#setupForm").addEventListener("submit",async e=>{
   btn.disabled=false;
 });
 
-$("#logoutBtn").onclick=()=>{
-  if(dirty && !confirm("Есть неопубликованные изменения. Выйти и отменить их?")) return;
+$("#logoutBtn").onclick=async()=>{
+  await draftSave();   // черновик остаётся на этом устройстве и вернётся при следующем входе
   session=null; dirty=false; pendingDel.clear(); try{ sessionStorage.removeItem("ved-admin"); }catch(_){}
   show("gateLogin");
 };
 
-/* ===== Публикация ===== */
+/* ===== Данные в репозитории ===== */
 const pendingDel = new Set();          // фото, убранные из ведомости, — удалить из репозитория при публикации
-function updateDirty(){ $("#dirty").hidden=!dirty; $("#pubBtn").disabled=!dirty; }
-window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; } });
-async function deleteFile(path){
+const clone = x => JSON.parse(JSON.stringify(x));
+const same = (a,b) => JSON.stringify(a)===JSON.stringify(b);
+const repoPath = p => `/repos/${session.repo}`+p;
+const rawUrl = p => `https://raw.githubusercontent.com/${session.repo}/${base.head||session.branch}/${p}`;
+
+/* Свежая версия прямо из репозитория (а не с GitHub Pages, который обновляется с задержкой) */
+async function fetchRemote(){
+  const head=(await gh(repoPath(`/git/ref/heads/${session.branch}`))).object.sha;
+  let list=[];
   try{
-    const sha=(await gh(`/repos/${session.repo}/contents/${path}?ref=${encodeURIComponent(session.branch)}`)).sha;
-    await gh(`/repos/${session.repo}/contents/${path}`,{method:"DELETE",body:JSON.stringify({message:"Удалено фото "+path,sha,branch:session.branch})});
+    const f=await gh(repoPath(`/contents/data.js?ref=${head}`));
+    const b64=f.content || (await gh(repoPath(`/git/blobs/${f.sha}`))).content;
+    const t=dec.decode(fromB64(b64.replace(/\s/g,"")));
+    list=JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]")+1));
   }catch(e){ if(e.status!==404) throw e; }
+  return {head, rows:sanitize(list)};
+}
+
+/* Перенос своих правок (base → local) поверх свежей версии (remote): по id оценки, свои правки важнее */
+function rebase(baseRows, localRows, remoteRows){
+  const B=new Map(baseRows.map(r=>[r.id,r])), L=new Set(localRows.map(r=>r.id));
+  let out=clone(remoteRows);
+  for(const l of localRows){
+    const b=B.get(l.id), i=out.findIndex(r=>r.id===l.id);
+    if(b && same(b,l)) continue;                 // не трогали
+    if(i>=0) out[i]=clone(l); else out.push(clone(l));
+  }
+  const gone=new Set(baseRows.filter(b=>!L.has(b.id)).map(b=>b.id));
+  return out.filter(r=>!gone.has(r.id));
+}
+
+/* ===== Черновик на устройстве (IndexedDB): переживает обновление страницы и выход ===== */
+const draftKey = () => session ? `${session.repo}@${session.branch}` : null;
+function idb(){
+  return new Promise((ok,fail)=>{ const q=indexedDB.open("ved-admin",1);
+    q.onupgradeneeded=()=>q.result.createObjectStore("drafts"); q.onsuccess=()=>ok(q.result); q.onerror=()=>fail(q.error); });
+}
+async function idbDo(mode, fn){
+  const db=await idb();
+  return new Promise((ok,fail)=>{ const tx=db.transaction("drafts",mode), q=fn(tx.objectStore("drafts"));
+    tx.oncomplete=()=>{ db.close(); ok(q&&q.result); }; tx.onerror=tx.onabort=()=>{ db.close(); fail(tx.error); }; });
+}
+let draftOk=true;
+async function draftSave(){
+  const k=draftKey(); if(!k) return;
+  try{
+    if(dirty) await idbDo("readwrite",st=>st.put({base, rows, pendingDel:[...pendingDel], savedAt:Date.now()},k));
+    else await idbDo("readwrite",st=>st.delete(k));
+    draftOk=true;
+  }catch(_){ draftOk=false; }
+  updateDirty();
+}
+async function draftLoad(){ const k=draftKey(); if(!k) return null; try{ return await idbDo("readonly",st=>st.get(k)); }catch(_){ return null; } }
+const draftHasChanges = d => d && d.rows && ((d.pendingDel||[]).length || !same(d.base.rows, d.rows));
+
+/* ===== Состояние ===== */
+function updateDirty(){
+  dirty = pendingDel.size>0 || !same(base.rows, rows);
+  const pill=$("#dirty");
+  pill.hidden=!dirty;
+  pill.textContent = draftOk ? "Черновик сохранён" : "Черновик не сохранён";
+  pill.title = draftOk ? "Изменения сохранены на этом устройстве и не пропадут при обновлении страницы. На сайте они появятся после публикации." : "Браузер не дал сохранить черновик — опубликуйте изменения, прежде чем закрывать страницу";
+  pill.classList.toggle("bad",!draftOk);
+  $("#pubBtn").disabled=!dirty || busy;
+  $("#syncBtn").disabled=busy;
+  if(!busy) setSync("");
+}
+function changed(){ updateDirty(); draftSave(); }
+function setSync(t){ const e=$("#syncState"); if(e){ e.textContent=t; e.hidden=!t; } }
+window.addEventListener("beforeunload",e=>{ if(dirty && !draftOk){ e.preventDefault(); e.returnValue=""; } });
+
+/* фото, которых ещё нет на GitHub Pages (сайт пересобирается ~минуту), — берём прямо из репозитория */
+document.addEventListener("error",e=>{
+  const im=e.target; if(!session || im.tagName!=="IMG" || im.dataset.raw) return;
+  const m=(im.getAttribute("src")||"").match(/(?:^|\/)(photos\/[\w.-]+)$/); if(!m) return;
+  im.dataset.raw="1"; im.src=rawUrl(m[1]);
+},true);
+
+/* ===== Синхронизация ===== */
+
+async function sync(quiet){
+  const remote=await fetchRemote();
+  const moved=remote.head!==base.head;
+  if(moved){ rows=rebase(base.rows, rows, remote.rows); base=remote; }
+  render(); await draftSave();
+  if(!quiet) toast(moved ? "Подтянута свежая версия с GitHub, ваши правки сохранены" : "Уже актуально");
+  return moved;
+}
+$("#syncBtn").onclick=async()=>{
+  busy=true; updateDirty(); setSync("Синхронизирую…");
+  try{ await sync(false); }catch(e){ toast(e.status===401?"Токен больше не действует — пройдите настройку заново":"Не удалось связаться с GitHub: "+e.message); }
+  busy=false; updateDirty();
+};
+
+/* ===== Публикация: всё (фото, data.js, удаления) — одним коммитом ===== */
+const blobCache=new Map();             // data:URL → sha загруженного blob, чтобы при повторе не грузить заново
+async function publishOnce(){
+  setSync("Проверяю свежую версию…");
+  await sync(true);
+  const headCommit=await gh(repoPath(`/git/commits/${base.head}`));
+  const final=clone(rows), tree=[], todo=[];
+  final.forEach(r=>r.photos.forEach((p,i)=>{ if(p.startsWith("data:")) todo.push([r,i]); }));
+  let n=0;
+  for(const [r,i] of todo){
+    setSync(`Фото ${++n} из ${todo.length}…`);
+    const data=r.photos[i], ext=data.startsWith("data:image/png")?"png":data.startsWith("data:image/webp")?"webp":"jpg";
+    let sha=blobCache.get(data);
+    if(!sha){ sha=(await gh(repoPath("/git/blobs"),{method:"POST",body:JSON.stringify({content:data.split(",")[1],encoding:"base64"})})).sha; blobCache.set(data,sha); }
+    const path=`photos/${r.id}-${sha.slice(0,8)}.${ext}`;
+    tree.push({path,mode:"100644",type:"blob",sha});
+    r.photos[i]=path;
+  }
+  setSync("Публикую…");
+  tree.push({path:"data.js",mode:"100644",type:"blob",content:"window.VEDOMOST_DATA = "+JSON.stringify(final,null,1)+";\n"});
+  // удаляем только те убранные фото, которые есть в репозитории и больше нигде не используются
+  const used=new Set(final.flatMap(r=>r.photos));
+  let existing=new Set();
+  if(pendingDel.size){ try{ existing=new Set((await gh(repoPath(`/contents/photos?ref=${base.head}`))).map(f=>f.path)); }catch(e){ if(e.status!==404) throw e; } }
+  for(const p of pendingDel) if(existing.has(p) && !used.has(p)) tree.push({path:p,mode:"100644",type:"blob",sha:null});
+  const t=await gh(repoPath("/git/trees"),{method:"POST",body:JSON.stringify({base_tree:headCommit.tree.sha,tree})});
+  const c=await gh(repoPath("/git/commits"),{method:"POST",body:JSON.stringify({message:"Обновление ведомости "+new Date().toLocaleString("ru-RU"),tree:t.sha,parents:[base.head]})});
+  await gh(repoPath(`/git/refs/heads/${session.branch}`),{method:"PATCH",body:JSON.stringify({sha:c.sha,force:false})});
+  rows=final; base={head:c.sha, rows:clone(final)}; pendingDel.clear();
 }
 $("#pubBtn").onclick=async()=>{
-  const btn=$("#pubBtn"); btn.disabled=true;
-  try{
-    // 1) новые фото → файлы в папке photos/
-    const todo=[]; rows.forEach(r=>r.photos.forEach((p,i)=>{ if(p.startsWith("data:")) todo.push([r,i]); }));
-    let n=0;
-    for(const [r,i] of todo){
-      btn.textContent=`Фото ${++n} из ${todo.length}…`;
-      const data=r.photos[i], ext=data.startsWith("data:image/png")?"png":data.startsWith("data:image/webp")?"webp":"jpg";
-      const path=`photos/${r.id}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-      await gh(`/repos/${session.repo}/contents/${path}`,{method:"PUT",body:JSON.stringify({message:"Фото к оценке",content:data.split(",")[1],branch:session.branch})});
-      r.photos[i]=path;
-    }
-    // 2) сама ведомость
-    btn.textContent="Публикую…";
-    await putFile("data.js", dataText(), "Обновление ведомости "+new Date().toLocaleString("ru-RU"));
-    // 3) убранные фото
-    for(const p of [...pendingDel]){ await deleteFile(p); pendingDel.delete(p); }
-    dirty=false; updateDirty(); render(); toast("Опубликовано. Сайт обновится примерно через минуту");
-  }catch(e){ btn.disabled=false; render(); toast(e.status===401?"Токен больше не действует — пройдите настройку заново":"Не удалось опубликовать: "+e.message); }
-  btn.textContent="Опубликовать";
+  busy=true; updateDirty();
+  let err=null;
+  for(let attempt=0; attempt<3; attempt++){
+    try{ await publishOnce(); err=null; break; }
+    catch(e){ err=e; if(e.status!==409 && e.status!==422) break; }   // ветку успели обновить — синхронизируемся и пробуем ещё раз
+  }
+  busy=false; render(); await draftSave();
+  if(!err) toast("Опубликовано. Сайт обновится примерно через минуту");
+  else toast(err.status===401?"Токен больше не действует — пройдите настройку заново":"Не удалось опубликовать: "+err.message+". Изменения сохранены в черновике");
 };
 const dataText=()=>"window.VEDOMOST_DATA = "+JSON.stringify(rows,null,1)+";\n";
 $("#dlBtn").onclick=()=>saveBlob(new Blob([dataText()],{type:"text/javascript"}),"data.js");
@@ -201,7 +324,7 @@ $("#edCancel").onclick=()=>$("#edDlg").close();
 $("#edDel").onclick=()=>{
   if(editing&&confirm("Удалить эту оценку вместе с фото?")){
     committed(editing.photos).forEach(p=>pendingDel.add(p));
-    rows=rows.filter(x=>x!==editing); dirty=true; $("#edDlg").close(); render(); toast("Удалено — не забудьте опубликовать");
+    rows=rows.filter(x=>x!==editing); $("#edDlg").close(); render(); changed(); toast("Удалено — не забудьте опубликовать");
   }
 };
 $("#edForm").addEventListener("submit",e=>{
@@ -214,7 +337,7 @@ $("#edForm").addEventListener("submit",e=>{
   const data={...currentDraft(),...sc,photos:[...edPhotos],comment:$("#edComment").value.trim().slice(0,COMMENT_MAX)};
   if(editing){ committed(editing.photos).filter(p=>!data.photos.includes(p)).forEach(p=>pendingDel.add(p)); Object.assign(editing,data); }
   else rows.push({id:uid(),...data});
-  dirty=true; $("#edDlg").close(); render();
+  $("#edDlg").close(); render(); changed();
   toast(inQuarter(data)?"Сохранено — не забудьте опубликовать":"Сохранено, но дата вне 2 четверти — в ведомости её не будет");
 });
 $("#addSubj").onclick=()=>openEditor(null,"","ФО");

@@ -50,7 +50,9 @@
     <div class="grow"></div>
     <label class="toggle" id="aiChip"><input type="checkbox" id="aiOnly"><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Только работы с ИИ</label>
     <div class="admin-tools">
-      <span class="pill" id="dirty" hidden>Есть изменения</span>
+      <span class="sync-state" id="syncState" hidden></span>
+      <span class="pill" id="dirty" hidden>Черновик сохранён</span>
+      <button class="btn ghost" id="syncBtn" title="Подтянуть свежую версию с GitHub, не теряя своих правок">Синхронизировать</button>
       <details class="menu" id="dlMenu">
         <summary class="btn ghost">Скачать</summary>
         <div class="menu-list">
